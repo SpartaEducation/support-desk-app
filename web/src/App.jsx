@@ -23,7 +23,6 @@ function App() {
           </li>
         ))}
       </ul>
-      <footer>{tickets.length} tickets</footer>
     </div>
   )
 }
