@@ -1,29 +1,14 @@
-import { useEffect, useState } from 'react'
-import { fetchTickets } from './api.js'
+import { Route, Routes } from 'react-router-dom'
+import TicketList from './TicketList.jsx'
+import TicketDetail from './TicketDetail.jsx'
 import './App.css'
 
 function App() {
-  const [tickets, setTickets] = useState([])
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    fetchTickets()
-      .then(setTickets)
-      .catch((err) => setError(err.message))
-  }, [])
-
   return (
-    <div>
-      <h1>Support Desk</h1>
-      {error && <p>{error}</p>}
-      <ul>
-        {tickets.map((ticket) => (
-          <li key={ticket.id}>
-            {ticket.subject} — {ticket.status} — {ticket.priority}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Routes>
+      <Route path="/" element={<TicketList />} />
+      <Route path="/tickets/:id" element={<TicketDetail />} />
+    </Routes>
   )
 }
 
