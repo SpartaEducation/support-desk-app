@@ -5,6 +5,7 @@ export const tickets = [
     status: "open",
     priority: "high",
     requester: "alice@example.com",
+    description: "I keep getting an 'invalid credentials' error even after resetting my password twice.",
   },
   {
     id: 2,
@@ -12,6 +13,7 @@ export const tickets = [
     status: "pending",
     priority: "medium",
     requester: "bob@example.com",
+    description: "My latest invoice shows two charges for the same subscription period.",
   },
   {
     id: 3,
@@ -19,5 +21,6 @@ export const tickets = [
     status: "open",
     priority: "low",
     requester: "carol@example.com",
+    description: "I need to download all my account data before the end of the month for an audit.",
   },
 ];
