@@ -1,20 +1,8 @@
-import express from "express";
-import cors from "cors";
-import ticketsRouter from "./routes/tickets.js";
+import config from "./config/index.js";
+import { buildApp } from "./app.js";
 
-const PORT = process.env.PORT || 4000;
+const app = buildApp();
 
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.get("/api/health", (req, res) => {
-  res.json({ status: "ok" });
-});
-
-app.use("/api/tickets", ticketsRouter);
-
-app.listen(PORT, () => {
-  console.log(`Server listening on http://localhost:${PORT}`);
+app.listen(config.port, () => {
+  console.log(`Server listening on http://localhost:${config.port}`);
 });
