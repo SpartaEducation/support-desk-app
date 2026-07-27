@@ -15,3 +15,11 @@ export async function fetchTicket(id) {
   }
   return res.json()
 }
+
+export async function fetchTicketCount() {
+  const res = await fetch(`${API_BASE}/api/tickets/count`)
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ticket count: ${res.status}`)
+  }
+  return res.json()
+}

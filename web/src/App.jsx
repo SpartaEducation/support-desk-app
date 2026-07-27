@@ -1,16 +1,27 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TicketList from './TicketList.jsx'
 import TicketDetail from './TicketDetail.jsx'
+import { fetchTicketCount } from './lib/api.js'
 import './App.css'
 
 function App() {
   const [selectedId, setSelectedId] = useState(null)
+  const [count, setCount] = useState(null)
 
-  if (selectedId !== null) {
-    return <TicketDetail id={selectedId} onBack={() => setSelectedId(null)} />
-  }
+  useEffect(() => {
+    fetchTicketCount().then(({ count }) => setCount(count))
+  }, [])
 
-  return <TicketList onSelect={setSelectedId} />
+  return (
+    <>
+      {selectedId !== null ? (
+        <TicketDetail id={selectedId} onBack={() => setSelectedId(null)} />
+      ) : (
+        <TicketList onSelect={setSelectedId} />
+      )}
+      {count !== null && <footer>{count} open tickets</footer>}
+    </>
+  )
 }
 
 export default App
