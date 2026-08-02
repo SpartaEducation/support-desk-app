@@ -6,7 +6,7 @@ Support-desk is a small helpdesk-ticket app being built incrementally (currently
 
 - Web: React 19 + Vite (`web/`)
 - API: Node.js + Express, `cors` middleware (`server/`)
-- Data: in-memory array in `server/src/data/tickets.js` — no database in Week 1
+- Data: PostgreSQL 16 via `pg`; migrations with `node-pg-migrate` (`server/migrations/`)
 
 ## Commands
 

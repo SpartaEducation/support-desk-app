@@ -1,18 +1,22 @@
-import { tickets } from "../data/tickets.js";
+import * as ticketRepository from "../repositories/ticketRepository.js";
+import { AppError } from "../errors/AppError.js";
 
-export function listTickets() {
-  return tickets;
+export async function listTickets() {
+  return ticketRepository.findAll();
 }
 
-export function countTickets() {
-  return tickets.length;
+export async function countTickets() {
+  return ticketRepository.countAll();
 }
 
-export function getTicketById(id) {
-  const numericId = Number(id);
-  const ticket = tickets.find((t) => t.id === numericId);
+export async function countOpenTickets() {
+  return ticketRepository.countByStatus("open");
+}
+
+export async function getTicketById(id) {
+  const ticket = await ticketRepository.findById(id);
   if (!ticket) {
-    throw new Error(`Ticket ${id} not found`);
+    throw AppError.notFound(`Ticket ${id} not found`);
   }
   return ticket;
 }

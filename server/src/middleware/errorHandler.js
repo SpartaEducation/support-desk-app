@@ -12,6 +12,15 @@ export function errorHandler(err, req, res, next) {
     });
   }
 
+  // Postgres raises 22P02 ("invalid text representation") when a query uses
+  // a malformed UUID — e.g. GET /api/tickets/not-a-uuid or an old integer id
+  // like GET /api/tickets/1 — which would otherwise surface as an uncaught 500.
+  if (err.code === "22P02") {
+    return res.status(400).json({
+      error: { code: ERROR_CODES.VALIDATION, message: "invalid id format" },
+    });
+  }
+
   console.error(err);
   res.status(500).json({
     error: { code: ERROR_CODES.INTERNAL, message: "Something went wrong" },

@@ -1,22 +1,40 @@
 import { Router } from "express";
-import { listTickets, getTicketById } from "../services/ticketService.js";
+import {
+  listTickets,
+  countOpenTickets,
+  getTicketById,
+} from "../services/ticketService.js";
+import { AppError } from "../errors/AppError.js";
 
 const router = Router();
 
-router.get("/", (req, res) => {
-  res.json(listTickets());
-});
-
-router.get("/count", (req, res) => {
-  const count = listTickets().filter((t) => t.status === "open").length;
-  res.json({ count });
-});
-
-router.get("/:id", (req, res) => {
+router.get("/", async (req, res, next) => {
   try {
-    res.json(getTicketById(req.params.id));
+    res.json(await listTickets());
   } catch (err) {
-    res.status(404).json({ error: err.message });
+    throw AppError(err.message);
+  }
+});
+
+// Must be declared before /:id — otherwise Express matches "count" as the
+// :id param and this route is never reached.
+router.get("/count", async (req, res, next) => {
+  try {
+    const count = await countOpenTickets();
+    res.json({ count });
+  } catch (err) {
+    throw AppError(err.message);
+  }
+});
+
+router.get("/:id", async (req, res, next) => {
+  try {
+    res.json(await getTicketById(req.params.id));
+  } catch (err) {
+    if (err instanceof AppError && err.status === 404) {
+      return res.status(404).json({ error: err.message });
+    }
+    next(err);
   }
 });
 
